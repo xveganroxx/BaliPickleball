@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pickleball in Chiang Mai 🏝️</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Main Menu Screen -->
+    <div id="mainMenu" class="screen active">
+        <div class="menu-container">
+            <h1 class="title">🏝️ Pickleball in Chiang Mai 🎾</h1>
+            <div class="menu-buttons">
+                <button class="menu-btn" onclick="startNewGame()">New Game</button>
+                <button class="menu-btn" onclick="showOptions()">Options</button>
+                <button class="menu-btn" onclick="showDedication()">Dedication</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Options Screen -->
+    <div id="optionsScreen" class="screen">
+        <div class="menu-container">
+            <h2 class="title">Options</h2>
+            <div class="options-content">
+                <label for="soundSlider">Sound Volume:</label>
+                <input type="range" id="soundSlider" min="0" max="100" value="50" oninput="updateSoundVolume(this.value)">
+                <span id="soundValue">50%</span>
+            </div>
+            <button class="menu-btn" onclick="backToMenu()">Back to Menu</button>
+        </div>
+    </div>
+
+    <!-- Dedication Screen -->
+    <div id="dedicationScreen" class="screen">
+        <div class="menu-container">
+            <h2 class="title">Dedication</h2>
+            <p class="dedication-text">Por la mascota de mis suenos.</p>
+            <button class="menu-btn" onclick="backToMenu()">Back to Menu</button>
+        </div>
+    </div>
+
+    <!-- Game Screen -->
+    <div id="gameScreen" class="screen">
+        <div class="game-container">
+            <div class="score-board">
+                <div class="score">
+                    <span class="player-label">You</span>
+                    <span id="playerScore">0</span>
+                </div>
+                <div class="score">
+                    <span class="player-label">AI</span>
+                    <span id="aiScore">0</span>
+                </div>
+            </div>
+            <canvas id="gameCanvas" width="1000" height="600"></canvas>
+            <div class="game-controls">
+                <p>Mouse: Move paddle | SPACE/Mouse Button: Charge power & hit</p>
+                <button class="menu-btn" onclick="backToMenu()">Back to Menu</button>
+            </div>
+        </div>
+    </div>
+    
+    <script src="game.js"></script>
+</body>
+</html>
